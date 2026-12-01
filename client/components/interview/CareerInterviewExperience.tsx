@@ -32,6 +32,7 @@ interface CareerInterviewExperienceProps {
   currentIndex: number;
   savingState: "IDLE" | "SAVING" | "SAVED" | "ERROR";
   expressionMapping?: ExpressionMappingConfig;
+  showGroupLabel?: boolean;
   submitLabel?: string;
   onSelectAnswer: (questionId: string, selectedOption: string | null, specialState: string | null) => void;
   onIndexChange: (index: number) => void;
@@ -49,6 +50,7 @@ export function CareerInterviewExperience({
   currentIndex,
   savingState,
   expressionMapping = DEFAULT_EXPRESSION_MAPPING,
+  showGroupLabel = true,
   submitLabel = "Tinjau Jawaban",
   onSelectAnswer,
   onIndexChange,
@@ -279,7 +281,7 @@ export function CareerInterviewExperience({
           <div className="col-start-2 row-start-1 min-w-0">
             <div className="bubble rounded-[28px] border border-white/70 bg-[#fffaf2] p-4 sm:p-6 text-[#07152f] shadow-[0_18px_38px_-16px_rgba(0,0,0,0.7)]">
               <p className="mb-2 inline-flex rounded-full bg-[#e8b84f] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#07152f]">
-                Interviewer · {currentQuestion.groupLabel}
+                {showGroupLabel ? `Interviewer · ${currentQuestion.groupLabel}` : "Interviewer · Refleksi pribadi"}
               </p>
               <h1
                 ref={questionHeadingRef}

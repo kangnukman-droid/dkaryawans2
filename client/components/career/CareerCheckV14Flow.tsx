@@ -288,6 +288,7 @@ export function CareerCheckV14Flow(props: CareerCheckV14FlowProps) {
         <CareerInterviewExperience
           moduleTitle="Career Check · Pengantar"
           module="career"
+          showGroupLabel={false}
           questions={interviewQuestions}
           answers={answersRecord}
           currentIndex={session.currentQuestionIndex}

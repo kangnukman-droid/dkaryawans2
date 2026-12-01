@@ -311,6 +311,7 @@ function LegacyCareerCheckFlow({
         <CareerInterviewExperience
           moduleTitle="Career Check · Pengantar"
           module="career"
+          showGroupLabel={false}
           questions={interviewQuestions}
           answers={answersRecord}
           currentIndex={session.currentQuestionIndex}
