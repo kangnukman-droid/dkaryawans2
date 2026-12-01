@@ -35,7 +35,7 @@ export default defineConfig(() => {
     },
     server: {
       // Replit: izinkan host *.replit.dev / *.replit.app saat dijalankan di Replit.
-      allowedHosts: process.env.REPLIT_DEV_DOMAIN ? true : undefined,
+      allowedHosts: (process.env.REPLIT_DEV_DOMAIN ? true : undefined) as true | string[] | undefined,
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
