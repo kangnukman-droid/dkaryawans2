@@ -1,0 +1,6 @@
+{
+  "name": "D'karyawans — Salary Check",
+  "description": "Platform personal workplace intelligence untuk karyawan Indonesia. Analisis struktur kompensasi secara deterministik, pahami keandalan data, dan dapatkan penjelasan kontekstual.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

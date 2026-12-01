@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/*
+ * D'karyawans design tokens — Navy / Gold / Ivory (Visual Handoff V1).
+ *
+ * Existing screens were authored with Tailwind's `blue-*` and `slate-*` ramps.
+ * Rather than rewriting hundreds of class names (and risking logic regressions),
+ * those ramps are re-mapped here to the brand palette:
+ *   blue-*  -> navy (action, selected) with warm cream / gold tints for light steps
+ *   slate-* -> warm neutrals for surfaces, navy-tinted slate for text
+ * emerald / amber / red keep their default semantic meaning.
+ */
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  /* Playful handwritten face — D'karyawans WORDMARK ONLY. */
+  --font-script: "Caveat", "Segoe Script", "Bradley Hand", "Comic Sans MS", cursive;
+
+  /* Brand tokens */
+  --color-navy-950: #050f22;
+  --color-navy-900: #07152f;
+  --color-navy-800: #0a1b37;
+  --color-navy-700: #10264b;
+  --color-navy-600: #1a3560;
+  --color-gold-300: #f3c96b;
+  --color-gold-400: #e8b84f;
+  --color-gold-500: #cf9f3f;
+  --color-gold-700: #8a5f10;
+  --color-ivory: #fff7ec;
+  --color-cream: #f6ead7;
+  --color-warm: #e8ded0;
+  --color-muted: #8290a6;
+
+  /* blue-* => navy action ramp (light steps = warm cream/gold tints) */
+  --color-blue-50: #fbf3e4;
+  --color-blue-100: #f6e7c6;
+  --color-blue-200: #ebd39b;
+  --color-blue-300: #ddb868;
+  --color-blue-400: #b8862a;
+  --color-blue-500: #1a3560;
+  --color-blue-600: #10264b;
+  --color-blue-700: #0a1b37;
+  --color-blue-800: #07152f;
+  --color-blue-900: #050f22;
+
+  /* slate-* => warm surfaces, navy-tinted text */
+  --color-slate-50: #faf4e8;
+  --color-slate-100: #f3eadb;
+  --color-slate-200: #e8ded0;
+  --color-slate-300: #d3c6b2;
+  --color-slate-400: #8a93a3;
+  --color-slate-500: #596579;
+  --color-slate-600: #3f4b61;
+  --color-slate-700: #2a3750;
+  --color-slate-800: #14233f;
+  --color-slate-900: #0a1b37;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: var(--color-navy-800);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Keyboard focus: gold ring with a navy inner edge, visible on ivory and navy. */
+  :focus-visible {
+    outline: 3px solid var(--color-gold-400);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 1px var(--color-navy-800);
+  }
+}
+
+@layer components {
+  /* Interview scene: warm, softly lit navy backdrop (no raster image needed). */
+  .scene-backdrop {
+    background:
+      radial-gradient(60% 55% at 12% 18%, rgba(232, 184, 79, 0.22), transparent 65%),
+      radial-gradient(45% 45% at 92% 12%, rgba(243, 201, 107, 0.14), transparent 70%),
+      radial-gradient(50% 60% at 85% 95%, rgba(232, 150, 60, 0.16), transparent 70%),
+      linear-gradient(160deg, #0a1b37 0%, #07152f 55%, #050f22 100%);
+  }
+
+  .shell-sidebar {
+    background:
+      radial-gradient(120% 40% at 0% 100%, rgba(232, 184, 79, 0.12), transparent 70%),
+      linear-gradient(180deg, #0a1b37 0%, #07152f 100%);
+  }
+
+  /* Speech bubble tail — points toward Sarah (left). */
+  .bubble {
+    position: relative;
+  }
+  .bubble::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 30px;
+    width: 18px;
+    height: 18px;
+    background: inherit;
+    transform: rotate(45deg);
+    border-radius: 3px;
+  }
+
+  .gold-pill {
+    background: linear-gradient(180deg, #f3c96b 0%, #e8b84f 100%);
+    color: #07152f;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
