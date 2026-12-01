@@ -1,5 +1,7 @@
 import React from "react";
-import { ArrowRight, BarChart3, Lock, Scale } from "lucide-react";
+import { ArrowRight, BarChart3, Lock, Scale, Sparkles } from "lucide-react";
+import { EXPRESSION_CATALOG } from "../../shared/expressionMapping.ts";
+import { InterviewerAvatar } from "./interview/InterviewerAvatar.tsx";
 
 interface WelcomeViewProps {
   onStartSalaryCheck: () => void;
@@ -66,36 +68,34 @@ export function WelcomeView({
           </p>
         </div>
 
-        {/* Right Preview Card: Clean single-elevation architectural panel */}
-        <div className="lg:col-span-5 rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col justify-between">
-          <div>
-            <div className="flex items-center justify-between text-xs text-slate-500 pb-4 border-b border-slate-100">
-              <span>Arsitektur Laporan</span>
-              <span className="font-mono tabular-nums">Salary Check · v1.0</span>
+        <div className="scene-backdrop lg:col-span-5 rounded-[28px] border border-[#e8b84f]/35 p-5 sm:p-7">
+          <div className="scene-content grid grid-cols-[128px_1fr] items-center gap-5 sm:grid-cols-[160px_1fr]">
+            <InterviewerAvatar
+              expression={EXPRESSION_CATALOG["EX-01"]}
+              variant="portrait"
+              className="w-full"
+            />
+            <div className="min-w-0">
+              <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.18em] text-[#f3c96b]">
+                <Sparkles className="h-3.5 w-3.5" />
+                <span>Teman refleksi</span>
+              </div>
+              <h2 className="mt-3 font-display text-xl font-bold leading-tight text-[#fff7ec]">
+                Hai, aku Sarah.
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#e8ded0]">
+                Kita ngobrol pelan-pelan tentang perjalanan kerjamu. Tidak ada jawaban yang dihakimi.
+              </p>
             </div>
-            <h2 className="mt-5 font-display text-xl font-bold text-slate-900">
-              Bukan situs pencari gaji, bukan kalkulator tebak-tebakan
-            </h2>
-            <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-              Setiap angka dihitung oleh mesin deterministik di server. Gemini hanya membantu
-              menjelaskan temuan dalam bahasa yang ramah—tanpa mengubah satu pun angka hasilmu.
+          </div>
+          <div className="scene-content mt-6 border-t border-[#e8b84f]/25 pt-5">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#f3c96b]">
+              D&apos;karyawans · Personal Workplace Intelligence
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-[#e8ded0]">
+              Data tetap terstruktur, penjelasannya terasa manusiawi, dan kamu selalu punya kendali atas draf serta laporanmu.
             </p>
           </div>
-
-          <dl className="mt-6 space-y-4 pt-5 border-t border-slate-100">
-            <div className="flex items-baseline justify-between gap-4">
-              <dt className="text-sm font-medium text-slate-700">Gaji Pokok &amp; Tetap</dt>
-              <dd className="text-xs font-mono text-slate-500 tabular-nums">FIXED_CASH</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4">
-              <dt className="text-sm font-medium text-slate-700">Pemisahan Sumber Referensi</dt>
-              <dd className="text-xs font-mono text-slate-500 tabular-nums">6 Kelompok Terpisah</dd>
-            </div>
-            <div className="flex items-baseline justify-between gap-4">
-              <dt className="text-sm font-medium text-slate-700">Evaluasi Keandalan</dt>
-              <dd className="text-xs font-mono text-slate-500 tabular-nums">5 Dimensi Independen</dd>
-            </div>
-          </dl>
         </div>
       </section>
 

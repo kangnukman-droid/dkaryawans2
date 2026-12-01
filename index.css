@@ -32,6 +32,14 @@
   --color-warm: #e8ded0;
   --color-muted: #8290a6;
 
+  --color-success-500: #2f8f70;
+  --color-success-700: #17634c;
+  --color-warning-500: #c2852d;
+  --color-warning-700: #8a5f10;
+  --color-error-500: #c45454;
+  --color-error-700: #8f3030;
+  --color-sky-500: #4c83a8;
+
   /* blue-* => navy action ramp (light steps = warm cream/gold tints) */
   --color-blue-50: #fbf3e4;
   --color-blue-100: #f6e7c6;
@@ -67,7 +75,10 @@
   }
 
   body {
-    background-color: var(--color-ivory);
+    min-width: 320px;
+    background:
+      radial-gradient(80% 32% at 50% 0%, rgba(232, 184, 79, 0.1), transparent 70%),
+      var(--color-ivory);
   }
 
   h1, h2, h3, .font-display {
@@ -90,11 +101,46 @@
 @layer components {
   /* Interview scene: warm, softly lit navy backdrop (no raster image needed). */
   .scene-backdrop {
+    position: relative;
+    overflow: hidden;
     background:
       radial-gradient(60% 55% at 12% 18%, rgba(232, 184, 79, 0.22), transparent 65%),
       radial-gradient(45% 45% at 92% 12%, rgba(243, 201, 107, 0.14), transparent 70%),
       radial-gradient(50% 60% at 85% 95%, rgba(232, 150, 60, 0.16), transparent 70%),
       linear-gradient(160deg, #0a1b37 0%, #07152f 55%, #050f22 100%);
+    box-shadow: 0 24px 60px -35px rgba(5, 15, 34, 0.8);
+  }
+
+  .scene-backdrop::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.18;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom right, rgba(0, 0, 0, 0.5), transparent 55%);
+  }
+
+  .scene-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .form-panel {
+    border: 1px solid rgba(232, 184, 79, 0.28);
+    background: rgba(255, 253, 248, 0.98);
+    box-shadow: 0 24px 48px -32px rgba(5, 15, 34, 0.72);
+  }
+
+  .soft-lift {
+    transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  }
+
+  .soft-lift:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 36px -26px rgba(5, 15, 34, 0.7);
   }
 
   .shell-sidebar {

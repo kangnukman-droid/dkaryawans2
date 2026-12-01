@@ -41,7 +41,7 @@ export function InterviewerGuideBanner({
 
   return (
     <div className="scene-backdrop rounded-3xl border border-[#e8b84f]/30 p-4 sm:p-5">
-      <div className="grid grid-cols-[96px_1fr] sm:grid-cols-[132px_1fr] items-start gap-4 sm:gap-6">
+      <div className="scene-content grid grid-cols-[96px_1fr] sm:grid-cols-[132px_1fr] items-start gap-4 sm:gap-6">
         <InterviewerAvatar expression={expression} interviewer={interviewer} variant="compact" />
         <div className="bubble rounded-3xl bg-[#fff7ec] p-4 sm:p-5 text-[#07152f] shadow-[0_14px_30px_-14px_rgba(0,0,0,0.6)]">
           <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#e8b84f] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-[#07152f]">

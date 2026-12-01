@@ -254,9 +254,9 @@ export function CareerInterviewExperience({
       <section
         data-question-id={currentQuestion.id}
         data-module={module}
-        className="scene-backdrop rounded-3xl border border-[#e8b84f]/30 p-3 sm:p-6"
+        className="scene-backdrop rounded-[28px] border border-[#e8b84f]/35 p-3 sm:p-6"
       >
-        <div className="grid grid-cols-[92px_1fr] sm:grid-cols-[150px_1fr] lg:grid-cols-[270px_1fr] xl:grid-cols-[270px_1fr_190px] gap-x-4 sm:gap-x-7 gap-y-5">
+        <div className="scene-content grid grid-cols-[92px_1fr] sm:grid-cols-[150px_1fr] lg:grid-cols-[250px_1fr] xl:grid-cols-[270px_minmax(0,1fr)_190px] gap-x-4 sm:gap-x-7 gap-y-5">
           {/* Sarah */}
           <div className="col-start-1 row-start-1 lg:row-span-2 self-start">
             <div className="lg:hidden">
@@ -277,7 +277,7 @@ export function CareerInterviewExperience({
 
           {/* Speech bubble (tail points to Sarah) */}
           <div className="col-start-2 row-start-1 min-w-0">
-            <div className="bubble rounded-[28px] bg-[#fff7ec] p-4 sm:p-6 text-[#07152f] shadow-[0_16px_34px_-14px_rgba(0,0,0,0.65)]">
+            <div className="bubble rounded-[28px] border border-white/70 bg-[#fffaf2] p-4 sm:p-6 text-[#07152f] shadow-[0_18px_38px_-16px_rgba(0,0,0,0.7)]">
               <p className="mb-2 inline-flex rounded-full bg-[#e8b84f] px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#07152f]">
                 Interviewer · {currentQuestion.groupLabel}
               </p>
@@ -399,7 +399,7 @@ export function CareerInterviewExperience({
         </div>
 
         {/* Navigation footer */}
-        <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#07152f]/85 px-3 py-2.5 ring-1 ring-[#e8b84f]/30">
+        <div className="scene-content mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#07152f]/90 px-3 py-2.5 ring-1 ring-[#e8b84f]/35">
           <div className="flex items-center gap-2">
             <button
               type="button"

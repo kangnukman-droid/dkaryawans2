@@ -118,7 +118,7 @@ export function StepCompensation({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-8">
+      <div className="form-panel rounded-3xl p-6 sm:p-8 space-y-8">
         <InterviewerGuideBanner
           questionContext="sensitive"
           eyebrow="Langkah 2 · Kompensasi"

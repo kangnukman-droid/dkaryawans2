@@ -5,39 +5,35 @@ import type {
 } from "./interviewTypes.ts";
 
 /**
- * Asset coverage (Visual Handoff V1): the supplied Sarah reference sheet contains
- * 10 panels, not 24. Only the expressions that visibly match a panel are mapped
- * below (EX-01, 03, 09, 11, 12, 19, 20). All other IDs keep `assetUrl: null`
- * (MISSING) and resolve to the EX-01 portrait at render time — see
- * `resolveExpressionAsset`. Panels 03 (surprised), 05 (tongue wink) and 07
- * (laughing) are intentionally unmapped: no catalog meaning fits them.
- * Mapping is approximate and should be confirmed by the brand owner.
+ * Each URL points to one cropped panel from Sarah's supplied character sheet.
+ * The neutral, listening, thinking, appreciation, and transition choices keep
+ * Sarah supportive without turning an expression into a score signal.
  */
 export const EXPRESSION_CATALOG: Record<ExpressionId, ExpressionCatalogEntry> = {
-  "EX-01": { id: "EX-01", category: "Ramah", meaning: "Senyum ramah", assetUrl: "/assets/sarah/panel-01.jpg" },
-  "EX-02": { id: "EX-02", category: "Ramah", meaning: "Senyum lebar", assetUrl: null },
-  "EX-03": { id: "EX-03", category: "Ramah", meaning: "Senyum tipis", assetUrl: "/assets/sarah/panel-10.jpg" },
-  "EX-04": { id: "EX-04", category: "Mendengarkan", meaning: "Mengangguk", assetUrl: null },
-  "EX-05": { id: "EX-05", category: "Mendengarkan", meaning: "Fokus memperhatikan", assetUrl: null },
-  "EX-06": { id: "EX-06", category: "Mendengarkan", meaning: "Kepala sedikit miring", assetUrl: null },
-  "EX-07": { id: "EX-07", category: "Mendengarkan", meaning: "Alis sedikit terangkat", assetUrl: null },
-  "EX-08": { id: "EX-08", category: "Mendengarkan", meaning: "Memahami", assetUrl: null },
-  "EX-09": { id: "EX-09", category: "Berpikir", meaning: "Berpikir", assetUrl: "/assets/sarah/panel-04.jpg" },
-  "EX-10": { id: "EX-10", category: "Berpikir", meaning: "Melihat ke atas", assetUrl: null },
-  "EX-11": { id: "EX-11", category: "Berpikir", meaning: "Alis berkerut ringan", assetUrl: "/assets/sarah/panel-06.jpg" },
-  "EX-12": { id: "EX-12", category: "Berpikir", meaning: "Penasaran", assetUrl: "/assets/sarah/panel-08.jpg" },
-  "EX-13": { id: "EX-13", category: "Serius", meaning: "Serius", assetUrl: null },
-  "EX-14": { id: "EX-14", category: "Empati", meaning: "Prihatin", assetUrl: null },
-  "EX-15": { id: "EX-15", category: "Empati", meaning: "Empati", assetUrl: null },
-  "EX-16": { id: "EX-16", category: "Empati", meaning: "Tenang dan meyakinkan", assetUrl: null },
-  "EX-17": { id: "EX-17", category: "Apresiasi", meaning: "Senyum apresiatif", assetUrl: null },
-  "EX-18": { id: "EX-18", category: "Apresiasi", meaning: "Bangga", assetUrl: null },
-  "EX-19": { id: "EX-19", category: "Positif", meaning: "Antusias", assetUrl: "/assets/sarah/panel-09.jpg" },
-  "EX-20": { id: "EX-20", category: "Positif", meaning: "Memberi semangat", assetUrl: "/assets/sarah/panel-02.jpg" },
-  "EX-21": { id: "EX-21", category: "Transisi", meaning: "Senyum menenangkan", assetUrl: null },
-  "EX-22": { id: "EX-22", category: "Transisi", meaning: "Serius reflektif", assetUrl: null },
-  "EX-23": { id: "EX-23", category: "Penutup", meaning: "Senyum puas", assetUrl: null },
-  "EX-24": { id: "EX-24", category: "Penutup", meaning: "Ramah dan optimistis", assetUrl: null },
+  "EX-01": { id: "EX-01", category: "Ramah", meaning: "Senyum ramah", assetUrl: "/assets/sarah/panel-00.webp" },
+  "EX-02": { id: "EX-02", category: "Ramah", meaning: "Mengedip santai", assetUrl: "/assets/sarah/panel-04.webp" },
+  "EX-03": { id: "EX-03", category: "Ramah", meaning: "Senyum tipis", assetUrl: "/assets/sarah/panel-09.webp" },
+  "EX-04": { id: "EX-04", category: "Mendengarkan", meaning: "Mendengarkan", assetUrl: "/assets/sarah/panel-09.webp" },
+  "EX-05": { id: "EX-05", category: "Mendengarkan", meaning: "Fokus memperhatikan", assetUrl: "/assets/sarah/panel-09.webp" },
+  "EX-06": { id: "EX-06", category: "Mendengarkan", meaning: "Menemani refleksi", assetUrl: "/assets/sarah/panel-09.webp" },
+  "EX-07": { id: "EX-07", category: "Mendengarkan", meaning: "Alis sedikit terangkat", assetUrl: "/assets/sarah/panel-02.webp" },
+  "EX-08": { id: "EX-08", category: "Mendengarkan", meaning: "Memahami", assetUrl: "/assets/sarah/panel-09.webp" },
+  "EX-09": { id: "EX-09", category: "Berpikir", meaning: "Berpikir", assetUrl: "/assets/sarah/panel-03.webp" },
+  "EX-10": { id: "EX-10", category: "Berpikir", meaning: "Melihat ke atas", assetUrl: "/assets/sarah/panel-03.webp" },
+  "EX-11": { id: "EX-11", category: "Berpikir", meaning: "Serius reflektif", assetUrl: "/assets/sarah/panel-03.webp" },
+  "EX-12": { id: "EX-12", category: "Berpikir", meaning: "Penasaran", assetUrl: "/assets/sarah/panel-08.webp" },
+  "EX-13": { id: "EX-13", category: "Serius", meaning: "Serius", assetUrl: "/assets/sarah/panel-03.webp" },
+  "EX-14": { id: "EX-14", category: "Empati", meaning: "Prihatin", assetUrl: "/assets/sarah/panel-09.webp" },
+  "EX-15": { id: "EX-15", category: "Empati", meaning: "Empati", assetUrl: "/assets/sarah/panel-09.webp" },
+  "EX-16": { id: "EX-16", category: "Empati", meaning: "Tenang dan meyakinkan", assetUrl: "/assets/sarah/panel-00.webp" },
+  "EX-17": { id: "EX-17", category: "Apresiasi", meaning: "Apresiasi netral", assetUrl: "/assets/sarah/panel-01.webp" },
+  "EX-18": { id: "EX-18", category: "Apresiasi", meaning: "Dukungan", assetUrl: "/assets/sarah/panel-01.webp" },
+  "EX-19": { id: "EX-19", category: "Positif", meaning: "Antusias", assetUrl: "/assets/sarah/panel-01.webp" },
+  "EX-20": { id: "EX-20", category: "Positif", meaning: "Memberi semangat", assetUrl: "/assets/sarah/panel-01.webp" },
+  "EX-21": { id: "EX-21", category: "Transisi", meaning: "Tertawa ringan", assetUrl: "/assets/sarah/panel-06.webp" },
+  "EX-22": { id: "EX-22", category: "Transisi", meaning: "Serius reflektif", assetUrl: "/assets/sarah/panel-03.webp" },
+  "EX-23": { id: "EX-23", category: "Penutup", meaning: "Senyum puas", assetUrl: "/assets/sarah/panel-00.webp" },
+  "EX-24": { id: "EX-24", category: "Penutup", meaning: "Ramah dan optimistis", assetUrl: "/assets/sarah/panel-00.webp" },
 };
 
 export interface ExpressionMappingConfig {

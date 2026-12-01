@@ -136,7 +136,7 @@ export function StepComparisonReferences({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6">
+      <div className="form-panel rounded-3xl p-6 sm:p-8 space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
           <div>
             <p className="text-xs font-medium text-blue-700">

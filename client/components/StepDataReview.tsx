@@ -71,7 +71,7 @@ export function StepDataReview({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 space-y-6">
+      <div className="form-panel rounded-3xl p-6 sm:p-8 space-y-6">
         <div>
           <p className="text-xs font-medium text-blue-700">Langkah 04 · Tinjau Data</p>
           <h1 className="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-900">

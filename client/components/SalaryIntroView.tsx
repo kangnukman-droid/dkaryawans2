@@ -19,7 +19,7 @@ export function SalaryIntroView({ onContinue, onBack }: SalaryIntroViewProps) {
         <span>Kembali ke Dashboard</span>
       </button>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-10 space-y-8">
+      <div className="form-panel rounded-3xl p-6 sm:p-10 space-y-8">
         <div>
           <p className="text-xs font-medium text-blue-700 mb-2">Salary Check · Pengantar</p>
           <h1 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-slate-900">
