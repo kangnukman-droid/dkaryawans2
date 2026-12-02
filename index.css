@@ -143,7 +143,33 @@
     box-shadow: 0 20px 36px -26px rgba(5, 15, 34, 0.7);
   }
 
-  .shell-sidebar {
+  .home-page {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .home-page::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -8rem;
+    right: -12rem;
+    width: 34rem;
+    height: 34rem;
+    border-radius: 999px;
+    background: radial-gradient(circle, rgba(232, 184, 79, 0.14), transparent 68%);
+    pointer-events: none;
+  }
+
+  .home-sarah-card {
+    background-color: #07152f;
+  }
+
+  .home-report-panel {
+    background-color: #07152f;
+  }
+
+  .shell-sidebar { 
     background:
       radial-gradient(120% 40% at 0% 100%, rgba(232, 184, 79, 0.12), transparent 70%),
       linear-gradient(180deg, #0a1b37 0%, #07152f 100%);

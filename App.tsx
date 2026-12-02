@@ -835,7 +835,10 @@ export default function App() {
           <WelcomeView
             onStartSalaryCheck={handleStartNewSalaryCheck}
             onStartSyntheticDemo={handleStartSyntheticDemo}
+            onStartWorkplaceCheck={handleStartNewWorkplaceCheck}
+            onStartCareerCheck={handleStartNewCareerCheck}
             onGoDashboard={() => setRoute("DASHBOARD")}
+            onOpenMyWorkLifeReport={handleOpenMyWorkLifeReport}
             busyDemo={busyDemo}
           />
         )}
