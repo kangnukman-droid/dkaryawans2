@@ -16,6 +16,7 @@ import { Wordmark } from "./brand/Wordmark.tsx";
 import type { UserAccount } from "../../shared/types.ts";
 
 export type AppRoute =
+  | "SPLASH"
   | "WELCOME"
   | "DASHBOARD"
   | "INTRO"

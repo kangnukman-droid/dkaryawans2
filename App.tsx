@@ -39,6 +39,7 @@ import {
   type ModuleNavTarget,
 } from "./client/components/TopBarAndNav.tsx";
 import { WelcomeView } from "./client/components/WelcomeView.tsx";
+import { WelcomeScreen } from "./client/components/WelcomeScreen.tsx";
 import { BackgroundMusicControl } from "./client/components/BackgroundMusicControl.tsx";
 import { DashboardView } from "./client/components/DashboardView.tsx";
 import { SalaryIntroView } from "./client/components/SalaryIntroView.tsx";
@@ -65,8 +66,18 @@ const DEFAULT_CONSENT_MAP: EffectiveConsentMap = {
   BENCHMARK_CONTRIBUTION: false,
 };
 
+const INTRO_SEEN_KEY = "dkaryawans:intro-seen";
+
+function readInitialRoute(): AppRoute {
+  try {
+    return window.sessionStorage.getItem(INTRO_SEEN_KEY) === "true" ? "WELCOME" : "SPLASH";
+  } catch {
+    return "WELCOME";
+  }
+}
+
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>("WELCOME");
+  const [route, setRoute] = useState<AppRoute>(readInitialRoute);
   const [user, setUser] = useState<UserAccount | null>(null);
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [assessments, setAssessments] = useState<AssessmentRecord[]>([]);
@@ -797,6 +808,21 @@ export default function App() {
     route === "WIZARD_COMPENSATION" ||
     route === "WIZARD_REFERENCES" ||
     route === "WIZARD_REVIEW";
+
+  if (route === "SPLASH") {
+    return (
+      <WelcomeScreen
+        onContinue={() => {
+          try {
+            window.sessionStorage.setItem(INTRO_SEEN_KEY, "true");
+          } catch {
+            // storage unavailable: splash stays a one-visit-only screen per tab session
+          }
+          setRoute("WELCOME");
+        }}
+      />
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#fff7ec] text-slate-900 lg:pl-[272px]">
