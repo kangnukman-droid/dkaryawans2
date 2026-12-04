@@ -39,6 +39,7 @@ import {
   type ModuleNavTarget,
 } from "./client/components/TopBarAndNav.tsx";
 import { WelcomeView } from "./client/components/WelcomeView.tsx";
+import { BackgroundMusicControl } from "./client/components/BackgroundMusicControl.tsx";
 import { DashboardView } from "./client/components/DashboardView.tsx";
 import { SalaryIntroView } from "./client/components/SalaryIntroView.tsx";
 import { WizardProgressBar } from "./client/components/WizardProgressBar.tsx";
@@ -813,6 +814,7 @@ export default function App() {
         user={user}
         onOpenAuthModal={() => setAuthModalOpen(true)}
       />
+      <BackgroundMusicControl />
 
       <div className="flex min-h-screen flex-col pb-20 lg:pb-0">
       {globalError && (
