@@ -5,18 +5,26 @@ const POSTER_SOURCE = new URL(
   import.meta.url
 ).href;
 
+const POSTER_WIDTH = 941;
+const POSTER_HEIGHT = 1672;
+
 interface WelcomeScreenProps {
   onContinue: () => void;
 }
 
 export function WelcomeScreen({ onContinue }: WelcomeScreenProps) {
   return (
-    <main className="flex min-h-dvh w-full items-center justify-center overflow-hidden bg-[#050f22]">
-      <div className="relative h-full max-h-dvh w-auto max-w-full aspect-[941/1672]">
+    <main className="fixed inset-0 flex items-center justify-center overflow-hidden bg-[#050f22]">
+      <div
+        className="relative"
+        style={{ width: `min(100vw, calc(100dvh * ${POSTER_WIDTH} / ${POSTER_HEIGHT}))` }}
+      >
         <img
           src={POSTER_SOURCE}
           alt="D'karyawans — Kompas Kehidupan Kerja"
-          className="absolute inset-0 block h-full w-full select-none object-contain"
+          width={POSTER_WIDTH}
+          height={POSTER_HEIGHT}
+          className="pointer-events-none block h-auto w-full select-none"
           draggable="false"
           fetchPriority="high"
         />
