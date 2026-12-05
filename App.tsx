@@ -33,7 +33,6 @@ import {
 import {
   type AppRoute,
   AppSidebar,
-  AuthModal,
   MobileBottomNav,
   MobileHeader,
   type ModuleNavTarget,
@@ -78,8 +77,7 @@ function readInitialRoute(): AppRoute {
 
 export default function App() {
   const [route, setRoute] = useState<AppRoute>(readInitialRoute);
-  const [user, setUser] = useState<UserAccount | null>(null);
-  const [health, setHealth] = useState<HealthResponse | null>(null);
+  const [user, setUser] = useState<UserAccount | null>(null);  const [health, setHealth] = useState<HealthResponse | null>(null);
   const [assessments, setAssessments] = useState<AssessmentRecord[]>([]);
   const [consents, setConsents] = useState<ConsentRecord[]>([]);
   const [effectiveConsents, setEffectiveConsents] =
@@ -121,7 +119,6 @@ export default function App() {
   const [myWorkLifeReport, setMyWorkLifeReport] = useState<MyWorkLifeReportResponse | null>(null);
   const [loadingMyWorkLife, setLoadingMyWorkLife] = useState(false);
 
-  const [authModalOpen, setAuthModalOpen] = useState(false);
   const [savingState, setSavingState] = useState<"IDLE" | "SAVING" | "SAVED" | "ERROR">("IDLE");
   const [analyzing, setAnalyzing] = useState(false);
   const [busyDemo, setBusyDemo] = useState(false);
@@ -179,42 +176,24 @@ export default function App() {
     setActiveCareerReport(null);
   }
 
-  async function handleLogin(email: string, password: string) {
-    const auth = await api.login({ email, password });
-    api.setToken(auth.token);
-    setUser(auth.user);
-    clearActiveModuleSelections();
-    await refreshUserWorkspace();
-    setRoute("DASHBOARD");
-  }
-
-  async function handleRegister(email: string, password: string, displayName: string) {
-    const auth = await api.register({ email, password, displayName });
-    api.setToken(auth.token);
-    setUser(auth.user);
-    clearActiveModuleSelections();
-    await refreshUserWorkspace();
-    setRoute("DASHBOARD");
-  }
-
-  async function handleStartGuest() {
-    const auth = await api.startGuestSession();
-    api.setToken(auth.token);
-    setUser(auth.user);
-    clearActiveModuleSelections();
-    await refreshUserWorkspace();
-    setRoute("DASHBOARD");
-  }
-
-  async function handleUpgradeGuest(payload: {
-    email: string;
-    password: string;
-    displayName: string;
-  }) {
-    const auth = await api.upgradeGuest(payload);
-    api.setToken(auth.token);
-    setUser(auth.user);
-    await refreshUserWorkspace();
+  async function handleDeleteLocalData() {
+    setGlobalError(null);
+    try {
+      await api.deleteAccount("HAPUS AKUN SAYA");
+      api.setToken(null);
+      setUser(null);
+      clearActiveModuleSelections();
+      setAssessments([]);
+      setWorkplaceSessions([]);
+      setCareerSessions([]);
+      setConsents([]);
+      setEffectiveConsents(DEFAULT_CONSENT_MAP);
+      setMyWorkLifeReport(null);
+      await handleStartGuest();
+      setRoute("WELCOME");
+    } catch (err) {
+      setGlobalError(err instanceof Error ? err.message : "Gagal menghapus data lokal.");
+    }
   }
 
   async function handleExportData() {
@@ -236,42 +215,6 @@ export default function App() {
     } catch (err) {
       setGlobalError(err instanceof Error ? err.message : "Gagal mengekspor data akun.");
     }
-  }
-
-  async function handleLogout() {
-    setGlobalError(null);
-    try {
-      if (api.getToken()) {
-        await api.logout().catch(() => {});
-      }
-      api.setToken(null);
-      setUser(null);
-      clearActiveModuleSelections();
-      setAssessments([]);
-      setWorkplaceSessions([]);
-      setCareerSessions([]);
-      setConsents([]);
-      setEffectiveConsents(DEFAULT_CONSENT_MAP);
-      setMyWorkLifeReport(null);
-      await handleStartGuest();
-    } catch (err) {
-      setGlobalError(err instanceof Error ? err.message : "Gagal keluar dari sesi.");
-    }
-  }
-
-  async function handleDeleteAccount(confirmPhrase: "HAPUS AKUN SAYA") {
-    await api.deleteAccount(confirmPhrase);
-    api.setToken(null);
-    setUser(null);
-    clearActiveModuleSelections();
-    setAssessments([]);
-    setWorkplaceSessions([]);
-    setCareerSessions([]);
-    setConsents([]);
-    setEffectiveConsents(DEFAULT_CONSENT_MAP);
-    setMyWorkLifeReport(null);
-    await handleStartGuest();
-    setRoute("WELCOME");
   }
 
   // -------------------------------------------------------------------------
@@ -831,14 +774,10 @@ export default function App() {
         onNavigate={handleShellNavigate}
         onNavigateModule={handleNavigateModule}
         onOpenMyWorkLifeReport={handleOpenMyWorkLifeReport}
-        user={user}
-        onOpenAuthModal={() => setAuthModalOpen(true)}
       />
       <MobileHeader
         currentRoute={route}
         onNavigate={handleShellNavigate}
-        user={user}
-        onOpenAuthModal={() => setAuthModalOpen(true)}
       />
       <BackgroundMusicControl />
 
@@ -1067,16 +1006,12 @@ export default function App() {
 
         {route === "PRIVACY" && (
           <PrivacyView
-            user={user}
             consents={consents}
             effectiveConsents={effectiveConsents}
             health={health}
             onToggleConsent={handleToggleConsent}
-            onOpenAuthModal={() => setAuthModalOpen(true)}
-            onUpgradeGuest={handleUpgradeGuest}
             onExportData={handleExportData}
-            onLogout={handleLogout}
-            onDeleteAccount={handleDeleteAccount}
+            onDeleteLocalData={handleDeleteLocalData}
           />
         )}
       </main>
@@ -1120,16 +1055,6 @@ export default function App() {
         onNavigate={handleShellNavigate}
         onNavigateModule={handleNavigateModule}
         onOpenMyWorkLifeReport={handleOpenMyWorkLifeReport}
-      />
-
-      <AuthModal
-        open={authModalOpen}
-        user={user}
-        onClose={() => setAuthModalOpen(false)}
-        onLogin={handleLogin}
-        onRegister={handleRegister}
-        onStartGuest={handleStartGuest}
-        onLogout={handleLogout}
       />
     </div>
   );

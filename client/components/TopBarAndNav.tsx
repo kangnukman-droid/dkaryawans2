@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import {
   Briefcase,
   ClipboardList,
@@ -7,13 +7,10 @@ import {
   FileText,
   Home,
   ShieldCheck,
-  UserCheck,
   Users,
-  X,
 } from "lucide-react";
 import { SkLogo } from "./brand/SkLogo.tsx";
 import { Wordmark } from "./brand/Wordmark.tsx";
-import type { UserAccount } from "../../shared/types.ts";
 
 export type AppRoute =
   | "SPLASH"
@@ -102,32 +99,6 @@ interface ShellNavProps {
   onNavigate: (route: AppRoute) => void;
   onNavigateModule: (target: ModuleNavTarget) => void;
   onOpenMyWorkLifeReport: () => void;
-  user: UserAccount | null;
-  onOpenAuthModal: () => void;
-}
-
-function AccountButton({
-  user,
-  onOpenAuthModal,
-  className = "",
-}: {
-  user: UserAccount | null;
-  onOpenAuthModal: () => void;
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onOpenAuthModal}
-      title="Kelola akun atau sesi"
-      className={`inline-flex min-h-[40px] items-center gap-2 rounded-xl px-3 py-2 text-xs font-medium text-[#e8ded0] hover:bg-[#1a3560] cursor-pointer ${className}`}
-    >
-      <UserCheck aria-hidden="true" className="h-4 w-4 text-[#e8b84f]" />
-      <span className="max-w-[140px] truncate">
-        {user ? (user.isGuest ? "Sesi Lokal" : user.displayName) : "Masuk / Sesi"}
-      </span>
-    </button>
-  );
 }
 
 /** Desktop (lg+) fixed left sidebar: wordmark lockup, primary modules, secondary links, official SK logo. */
@@ -136,8 +107,6 @@ export function AppSidebar({
   onNavigate,
   onNavigateModule,
   onOpenMyWorkLifeReport,
-  user,
-  onOpenAuthModal,
 }: ShellNavProps) {
   const primary = buildPrimaryNav(currentRoute, onNavigate, onNavigateModule, onOpenMyWorkLifeReport);
   const secondary: Array<{ route: AppRoute; label: string; icon: NavItem["icon"] }> = [
@@ -200,8 +169,7 @@ export function AppSidebar({
         })}
       </nav>
 
-      <div className="mt-auto space-y-3 pt-6">
-        <AccountButton user={user} onOpenAuthModal={onOpenAuthModal} className="w-full" />
+      <div className="mt-auto pt-6">
         <SkLogo className="w-full" />
       </div>
     </aside>
@@ -211,13 +179,9 @@ export function AppSidebar({
 /** Tablet / mobile (<lg) compact top bar. */
 export function MobileHeader({
   onNavigate,
-  user,
-  onOpenAuthModal,
   currentRoute,
 }: {
   onNavigate: (route: AppRoute) => void;
-  user: UserAccount | null;
-  onOpenAuthModal: () => void;
   currentRoute: AppRoute;
 }) {
   const links: Array<{ route: AppRoute; label: string }> = [
@@ -252,7 +216,6 @@ export function MobileHeader({
               </button>
             ))}
           </nav>
-          <AccountButton user={user} onOpenAuthModal={onOpenAuthModal} />
         </div>
       </div>
     </header>
@@ -306,202 +269,5 @@ export function MobileBottomNav({
         })}
       </div>
     </nav>
-  );
-}
-
-export function AuthModal({
-  open,
-  user,
-  onClose,
-  onLogin,
-  onRegister,
-  onStartGuest,
-  onLogout,
-}: {
-  open: boolean;
-  user: UserAccount | null;
-  onClose: () => void;
-  onLogin: (email: string, password: string) => Promise<void>;
-  onRegister: (email: string, password: string, displayName: string) => Promise<void>;
-  onStartGuest: () => Promise<void>;
-  onLogout?: () => Promise<void>;
-}) {
-  const [mode, setMode] = useState<"LOGIN" | "REGISTER">("LOGIN");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [displayName, setDisplayName] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-
-  if (!open) return null;
-
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setBusy(true);
-    try {
-      if (mode === "LOGIN") {
-        await onLogin(email, password);
-      } else {
-        await onRegister(email, password, displayName);
-      }
-      onClose();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Gagal memproses autentikasi.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-xs p-4">
-      <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-xl">
-        <div className="flex items-start justify-between gap-4 mb-4">
-          <div>
-            <h2 className="font-display text-xl font-bold text-slate-900">
-              {mode === "LOGIN" ? "Masuk ke Akunmu" : "Buat Akun D'karyawans"}
-            </h2>
-            <p className="mt-1 text-sm text-slate-600">
-              {user
-                ? `Sesi aktif saat ini: ${user.displayName} (${user.email})`
-                : "Simpan riwayat laporan secara terpisah per akun."}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Tutup modal akun"
-            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer"
-          >
-            <X className="h-5 w-5" />
-          </button>
-        </div>
-
-        <div className="flex gap-1 p-1 bg-slate-100 rounded-lg mb-5">
-          <button
-            type="button"
-            onClick={() => {
-              setMode("LOGIN");
-              setError(null);
-            }}
-            className={`flex-1 min-h-[38px] text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-              mode === "LOGIN" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600"
-            }`}
-          >
-            Masuk
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setMode("REGISTER");
-              setError(null);
-            }}
-            className={`flex-1 min-h-[38px] text-xs font-semibold rounded-md transition-colors cursor-pointer ${
-              mode === "REGISTER" ? "bg-white text-slate-900 shadow-xs" : "text-slate-600"
-            }`}
-          >
-            Daftar Baru
-          </button>
-        </div>
-
-        {error && (
-          <div className="mb-4 rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
-            {error}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4">
-          {mode === "REGISTER" && (
-            <div>
-              <label className="block text-sm font-medium text-slate-700 mb-1">
-                Nama Panggilan
-              </label>
-              <input
-                type="text"
-                required
-                minLength={2}
-                value={displayName}
-                onChange={(e) => setDisplayName(e.target.value)}
-                placeholder="Contoh: Rani"
-                className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
-              />
-            </div>
-          )}
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Email
-            </label>
-            <input
-              type="email"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="nama@email.com"
-              className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
-            />
-          </div>
-          <div>
-            <label className="block text-sm font-medium text-slate-700 mb-1">
-              Kata Sandi
-            </label>
-            <input
-              type="password"
-              required
-              minLength={6}
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              placeholder="Minimal 6 karakter"
-              className="w-full min-h-[44px] rounded-xl border border-slate-300 px-3.5 text-sm text-slate-900 focus:border-blue-600 focus:outline-none"
-            />
-          </div>
-          <button
-            type="submit"
-            disabled={busy}
-            className="w-full min-h-[44px] rounded-xl bg-blue-600 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60 transition-colors cursor-pointer"
-          >
-            {busy ? "Memproses..." : mode === "LOGIN" ? "Masuk" : "Daftar & Mulai"}
-          </button>
-        </form>
-
-        <div className="mt-4 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-          {user && !user.isGuest && onLogout ? (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={async () => {
-                setBusy(true);
-                try {
-                  await onLogout();
-                  onClose();
-                } finally {
-                  setBusy(false);
-                }
-              }}
-              className="text-xs font-semibold text-red-600 hover:text-red-700 whitespace-nowrap cursor-pointer"
-            >
-              Keluar dari Akun
-            </button>
-          ) : (
-            <span className="text-xs text-slate-500">Mau langsung coba tanpa daftar?</span>
-          )}
-          <button
-            type="button"
-            disabled={busy}
-            onClick={async () => {
-              setBusy(true);
-              try {
-                await onStartGuest();
-                onClose();
-              } finally {
-                setBusy(false);
-              }
-            }}
-            className="text-xs font-semibold text-blue-600 hover:text-blue-700 whitespace-nowrap cursor-pointer"
-          >
-            Buat Sesi Lokal Baru
-          </button>
-        </div>
-      </div>
-    </div>
   );
 }

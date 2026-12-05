@@ -4,11 +4,9 @@ import {
   Clock,
   Database,
   Download,
-  LogOut,
   ShieldAlert,
   ShieldCheck,
   Trash2,
-  UserPlus,
 } from "lucide-react";
 import type {
   AssessmentRecord,
@@ -289,39 +287,20 @@ export function HistoryView({
 }
 
 export function PrivacyView({
-  user,
   consents,
   effectiveConsents,
   health,
   onToggleConsent,
-  onOpenAuthModal,
-  onUpgradeGuest,
   onExportData,
-  onLogout,
-  onDeleteAccount,
+  onDeleteLocalData,
 }: {
-  user: UserAccount | null;
   consents: ConsentRecord[];
   effectiveConsents?: EffectiveConsentMap;
   health: HealthResponse | null;
   onToggleConsent: (type: ConsentType, granted: boolean) => Promise<void>;
-  onOpenAuthModal: () => void;
-  onUpgradeGuest: (payload: {
-    email: string;
-    password: string;
-    displayName: string;
-  }) => Promise<void>;
   onExportData: () => Promise<void>;
-  onLogout: () => Promise<void>;
-  onDeleteAccount: (confirmPhrase: "HAPUS AKUN SAYA") => Promise<void>;
+  onDeleteLocalData: (confirmPhrase: "HAPUS AKUN SAYA") => Promise<void>;
 }) {
-  const [upgradeEmail, setUpgradeEmail] = useState("");
-  const [upgradeName, setUpgradeName] = useState("");
-  const [upgradePassword, setUpgradePassword] = useState("");
-  const [upgradeBusy, setUpgradeBusy] = useState(false);
-  const [upgradeMessage, setUpgradeMessage] = useState<string | null>(null);
-  const [upgradeError, setUpgradeError] = useState<string | null>(null);
-
   const [deletePhrase, setDeletePhrase] = useState("");
   const [deleteBusy, setDeleteBusy] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -333,28 +312,6 @@ export function PrivacyView({
     return consents.find((c) => c.consentType === type)?.granted ?? false;
   };
 
-  async function handleGuestUpgradeSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setUpgradeError(null);
-    setUpgradeMessage(null);
-    setUpgradeBusy(true);
-    try {
-      await onUpgradeGuest({
-        email: upgradeEmail,
-        displayName: upgradeName,
-        password: upgradePassword,
-      });
-      setUpgradeMessage("Akun sesi lokal berhasil ditingkatkan menjadi akun terdaftar.");
-      setUpgradeEmail("");
-      setUpgradeName("");
-      setUpgradePassword("");
-    } catch (err) {
-      setUpgradeError(err instanceof Error ? err.message : "Gagal meningkatkan akun.");
-    } finally {
-      setUpgradeBusy(false);
-    }
-  }
-
   async function handleAccountDeletionSubmit(e: React.FormEvent) {
     e.preventDefault();
     setDeleteError(null);
@@ -364,10 +321,10 @@ export function PrivacyView({
     }
     setDeleteBusy(true);
     try {
-      await onDeleteAccount("HAPUS AKUN SAYA");
+      await onDeleteLocalData("HAPUS AKUN SAYA");
       setDeletePhrase("");
     } catch (err) {
-      setDeleteError(err instanceof Error ? err.message : "Gagal menghapus akun.");
+      setDeleteError(err instanceof Error ? err.message : "Gagal menghapus data lokal.");
     } finally {
       setDeleteBusy(false);
     }
@@ -448,87 +405,6 @@ export function PrivacyView({
           </div>
         </div>
       </div>
-
-      {/* Upgrade Guest Session */}
-      {user?.isGuest && (
-        <div className="rounded-2xl border border-blue-200 bg-blue-50/40 p-6 space-y-4">
-          <div className="flex items-center gap-2">
-            <UserPlus className="h-4 w-4 text-blue-600" />
-            <h2 className="font-display text-lg font-bold text-slate-900">
-              Simpan Riwayat ke Akun Terdaftar
-            </h2>
-          </div>
-          <p className="text-xs text-slate-600">
-            Ubah sesi lokalmu menjadi akun email permanen tanpa kehilangan laporan Salary Check,
-            Workplace Check, atau draf yang sudah dibuat.
-          </p>
-
-          {upgradeMessage && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-900">
-              {upgradeMessage}
-            </div>
-          )}
-          {upgradeError && (
-            <div className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs text-red-800">
-              {upgradeError}
-            </div>
-          )}
-
-          <form
-            onSubmit={handleGuestUpgradeSubmit}
-            className="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end"
-          >
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
-                Nama Panggilan
-              </label>
-              <input
-                type="text"
-                required
-                minLength={2}
-                value={upgradeName}
-                onChange={(e) => setUpgradeName(e.target.value)}
-                placeholder="Contoh: Rani"
-                className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">Email</label>
-              <input
-                type="email"
-                required
-                value={upgradeEmail}
-                onChange={(e) => setUpgradeEmail(e.target.value)}
-                placeholder="nama@email.com"
-                className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-medium text-slate-700 mb-1">
-                Kata Sandi (min. 6 karakter)
-              </label>
-              <input
-                type="password"
-                required
-                minLength={6}
-                value={upgradePassword}
-                onChange={(e) => setUpgradePassword(e.target.value)}
-                placeholder="Minimal 6 karakter"
-                className="w-full min-h-[42px] rounded-xl border border-slate-300 bg-white px-3 text-sm text-slate-900"
-              />
-            </div>
-            <div className="sm:col-span-3">
-              <button
-                type="submit"
-                disabled={upgradeBusy}
-                className="min-h-[42px] rounded-xl bg-blue-600 px-5 py-2 text-xs font-semibold text-white hover:bg-blue-700 disabled:opacity-60 cursor-pointer"
-              >
-                {upgradeBusy ? "Memproses..." : "Tingkatkan ke Akun Terdaftar"}
-              </button>
-            </div>
-          </form>
-        </div>
-      )}
 
       {/* Explicit Consent Records */}
       <div className="rounded-2xl border border-slate-200 bg-white p-6 space-y-5">
